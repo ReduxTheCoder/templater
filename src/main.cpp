@@ -1,6 +1,8 @@
+#include "config.hpp"
+#include <filesystem>
 #include <iostream>
 
 int main(int argc, const char **argv) {
-	std::cout << "Hello, World!\n";
+    config::handle_config();
 	return 0;
 }

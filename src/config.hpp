@@ -1,0 +1,13 @@
+#ifndef CONFIG_HPP
+#define CONFIG_HPP
+
+#include <filesystem>
+
+namespace config {
+bool config_exists();
+void build_config(const std::filesystem::path &path);
+void read_config_file(std::string_view &template_name);
+void handle_config();
+}
+
+#endif
