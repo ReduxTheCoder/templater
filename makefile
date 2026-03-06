@@ -7,6 +7,8 @@ else
     EXE_EXT :=
 endif
 
+PROGRAM_NAME := templater
+
 SRC := $(shell find src -name "*.cpp")
 OBJ_DIR := obj
 OBJ := $(patsubst src/%.cpp,$(OBJ_DIR)/%.o,$(SRC))
@@ -17,8 +19,8 @@ CXX := g++
 CFLAGS_DEBUG := -Wall -Wextra -pedantic-errors -std=c++23 -g $(INCLUDE)
 CFLAGS_RELEASE := -O3 -flto -DNDEBUG -std=c++23 -march=native $(INCLUDE)
 
-BIN := bin/template$(EXE_EXT)
-BIN_RELEASE := bin/template-release$(EXE_EXT)
+BIN := bin/$(PROGRAM_NAME)-debug$(EXE_EXT)
+BIN_RELEASE := bin/$(PROGRAM_NAME)$(EXE_EXT)
 
 all: debug
 
@@ -47,8 +49,8 @@ run: debug
 build: release
 	@echo "Installing to $(INSTALL_DIR)"
 	@mkdir -p $(INSTALL_DIR)
-	install -Dm755 $(BIN_RELEASE) $(INSTALL_DIR)/template$(EXE_EXT)
-	@echo "Installed template to $(INSTALL_DIR)"
+	install -Dm755 $(BIN_RELEASE) $(INSTALL_DIR)/$(PROGRAM_NAME)$(EXE_EXT)
+	@echo "Installed $(PROGRAM_NAME) to $(INSTALL_DIR)"
 
 clean:
-	rm -rf $(OBJ_DIR) $(BIN) $(BIN_RELEASE)
+	rm -rf $(OBJ_DIR) $(BIN) $(BIN_RELEASE)rm -rf $(OBJ_DIR) $(BIN) $(BIN_RELEASE)
